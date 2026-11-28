@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Acesso restrito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#e0457b;--rosa2:#fde9f0;--ink:#161616;--muted:#76696f;--line:#f0dfe6;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);color:var(--ink);background:#faf4f6;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:#000}
+.lgc{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:26px 22px}
+.lgc h1{font-family:var(--serif);font-style:italic;font-size:2rem;line-height:1.1;margin-bottom:6px}
+.lgc p{color:var(--muted);font-size:.9rem}
+.lgc .btn{width:100%;margin-top:16px}
+.qr{display:block;margin:12px auto;width:200px;height:200px}
+.chave{word-break:break-all;background:var(--rosa2);padding:8px 10px;border-radius:8px;font-family:monospace;font-size:.85rem;margin-top:6px}
+.f{display:block;margin-top:12px;font-size:.85rem;font-weight:700}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:400;font-size:1rem}
+.f textarea{min-height:96px;resize:vertical}
+.help{display:block;font-size:.78rem;color:var(--muted);font-weight:400;margin-top:4px}
+.err{color:#b3261e;font-size:.88rem;margin-top:12px;min-height:1.2em}
+.ok{color:#1b7a3d;font-size:.88rem;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:700;background:var(--rosa);color:#fff;font-size:1rem}
+.btn.ln{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.pe{background:#fff;color:#b3261e;border:1.5px solid #f2c4c0}
+.btn:disabled{opacity:.5}
+.ptop{display:flex;justify-content:space-between;align-items:center;background:#000;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+.ptop b{font-family:var(--serif);font-style:italic;font-size:1.5rem}
+.ptop .btn{padding:8px 16px}
+.pnl{max-width:900px;margin:0 auto;padding:0 14px 60px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.chip{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:8px 18px;font-size:.9rem;font-weight:500}
+.chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.it{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.it.off{opacity:.65}
+.it img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--rosa2);flex:none}
+.it .tx{flex:1;min-width:150px}
+.it .tx b{display:block;font-size:.95rem}
+.it .tx small{color:var(--muted)}
+.it .ac{display:flex;gap:6px;flex-wrap:wrap}
+.it .ac .btn{padding:8px 12px;font-size:.85rem}
+.st{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#e5f5ea;color:#1b7a3d;margin-left:6px}
+.st.x{background:#eee;color:#666}
+.fm{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px 18px}
+.fm h2{font-family:var(--serif);font-size:1.7rem;margin-top:8px}
+.fm .linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Mostra qualquer erro na tela (em vez de tela branca) */
+(function(){function m(t){var b=document.getElementById("errbox");if(!b){b=document.createElement("div");b.id="errbox";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b3261e;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:12px 16px;word-break:break-word";document.body.appendChild(b)}b.textContent="Erro: "+t}
+window.addEventListener("error",function(e){m(e.message||"erro desconhecido")});
+window.addEventListener("unhandledrejection",function(e){m(String(e.reason&&e.reason.message||e.reason||"erro"))})})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>
+/* ============ CONFIGURAÇÃO (aqui não existe senha) ============
+   Cole a URL e a chave "anon" (pública) do Supabase. NUNCA use a service_role. */
+const SUPABASE_URL = "COLOQUE_SUA_URL_AQUI";
+const SUPABASE_KEY = "COLOQUE_SUA_CHAVE_AQUI";
+const URL_DA_LOJA = "./";      // para onde o botão Sair leva (a loja, como index.html)
+const EXIGIR_2FA = true;       // true = pede o código do Google Authenticator depois da senha
+/* ============================================================== */
+
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const GEN = "Dados inválidos. Tente novamente.";
+let sb = null;
+let aba = "prod", editId = null, lista = [], idleT, logado = false;
+
+/* Bloqueio de 5 erros / 15 min (neste navegador) */
+const lock = () => { try{ return JSON.parse(localStorage.getItem("rb_lock_adm")) || {n:0,ate:0}; }catch(_){ return {n:0,ate:0}; } };
+const setLock = o => { try{ localStorage.setItem("rb_lock_adm",JSON.stringify(o)); }catch(_){} };
+function falha(){ const l = lock(); l.n = (l.n||0)+1; if(l.n>=5){ l.ate = Date.now()+15*60000; l.n = 0; } setLock(l); }
+function bloqueado(){ const l = lock(); return l.ate>Date.now() ? "Acesso bloqueado. Tente novamente em "+Math.ceil((l.ate-Date.now())/60000)+" min." : ""; }
+
+/* Sair e logout automático (10 min parado) */
+function zera(){ clearTimeout(idleT); if(logado) idleT = setTimeout(sair,600000); }
+["mousemove","keydown","click","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,zera,{passive:true}));
+async function sair(){ logado = false; clearTimeout(idleT); try{ await sb.auth.signOut(); }catch(_){} location.href = URL_DA_LOJA; }
+
+/* ---------- Etapa 1: e-mail e senha ---------- */
+function telaLogin(msg=""){
+  app.innerHTML = `<div class="lg"><form class="lgc" id="fl"><h1>Acesso restrito</h1><p>Entre com seus dados de administrador.</p>
+  <label class="f">E-mail<input id="le" type="email" autocomplete="username" required></label>
+  <label class="f">Senha<input id="ls" type="password" autocomplete="current-password" required></label>
+  <div class="err" id="er" role="alert">${esc(msg)}</div><button class="btn">Continuar</button></form></div>`;
+  $("#fl").onsubmit = login; $("#le").focus();
+}
+async function login(e){
+  e.preventDefault(); const er = $("#er"), b = e.target.querySelector("button"), m = bloqueado();
+  if(m){ er.textContent = m; return; }
+  b.disabled = true;
+  const {error} = await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#ls").value});
+  if(error){ falha(); er.textContent = bloqueado() || GEN; b.disabled = false; return; }
+  await seguir();
+}
+
+/* ---------- Etapa 2: Google Authenticator ---------- */
+async function seguir(){
+  if(!EXIGIR_2FA){ logado = true; zera(); return painel(); }
+  const {data:a} = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(a && a.currentLevel==="aal2"){ logado = true; zera(); return painel(); }
+  const {data:f} = await sb.auth.mfa.listFactors();
+  const ok = ((f&&f.totp)||[]).find(x=>x.status==="verified");
+  if(ok) return telaCod(ok.id);
+  for(const x of ((f&&f.all)||[]).filter(x=>x.factor_type==="totp"&&x.status==="unverified")) await sb.auth.mfa.unenroll({factorId:x.id});
+  const {data,error} = await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"Rose Beauty "+Date.now()});
+  if(error){ await sb.auth.signOut(); return telaLogin(GEN); }
+  telaCod(data.id, data.totp);
+}
+function telaCod(fid, enr){
+  app.innerHTML = `<div class="lg"><form class="lgc" id="fc"><h1>${enr?"Conectar o Authenticator":"Verificação"}</h1>
+  ${enr?`<p>Primeiro acesso: no app Google Authenticator toque em <b>+</b> e escaneie o QR Code. Ou use <b>Inserir chave de configuração</b> com a chave abaixo.</p><img class="qr" alt="QR Code" src="${esc(enr.qr_code)}"><div class="chave">${esc(enr.secret)}</div><p style="margin-top:10px">Depois digite o código de 6 dígitos que aparecer no app.</p>`:`<p>Digite o código de 6 dígitos do Google Authenticator.</p>`}
+  <label class="f">Código<input id="lc" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+  <div class="err" id="er" role="alert"></div><button class="btn">Entrar</button></form></div>`;
+  $("#fc").onsubmit = ev => cod(ev,fid); $("#lc").focus();
+}
+async function cod(e, fid){
+  e.preventDefault(); let m = bloqueado();
+  if(m){ await sb.auth.signOut(); return telaLogin(m); }
+  const c = $("#lc").value.trim(); let ok = false;
+  if(/^\d{6}$/.test(c)){
+    const {data:ch,error:e1} = await sb.auth.mfa.challenge({factorId:fid});
+    if(!e1){ const {error:e2} = await sb.auth.mfa.verify({factorId:fid,challengeId:ch.id,code:c}); ok = !e2; }
+  }
+  if(ok){ setLock({n:0,ate:0}); logado = true; zera(); return painel(); }
+  falha(); m = bloqueado();
+  if(m){ await sb.auth.signOut(); telaLogin(m); } else { $("#er").textContent = GEN; $("#lc").value = ""; }
+}
+
+/* ---------- Painel ---------- */
+async function painel(msg=""){
+  if(EXIGIR_2FA){ const {data:a} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if(!a || a.currentLevel!=="aal2") return sair(); }
+  else { const {data:s} = await sb.auth.getSession(); if(!s.session) return sair(); }
+  app.innerHTML = `<div class="ptop"><b>Painel da loja</b><button type="button" class="btn ln" id="sair">Sair</button></div>
+  <div class="pnl"><div class="tabs"><button type="button" class="chip${aba==="prod"?" on":""}" data-a="prod">Produtos</button><button type="button" class="chip${aba==="cfg"?" on":""}" data-a="cfg">Configurações</button></div><div id="pc"></div></div>`;
+  if(aba==="cfg") await telaCfg(msg);
+  else {
+    const {data,error} = await sb.from("products").select("*").order("created_at",{ascending:false});
+    if(error){ $("#pc").innerHTML = `<p class="err">Não foi possível carregar os produtos. Confira se o login tem permissão no Supabase.</p>`; return; }
+    lista = data || [];
+    editId!==null ? form() : $("#pc").innerHTML = grade(msg);
+  }
+  window.scrollTo(0,0);
+}
+const img = u => /^https:\/\//.test(u||"") ? u : "";
+const grade = msg => `<button type="button" class="btn" id="novo" style="margin-bottom:14px">+ Novo produto</button>${msg?`<p class="err">${esc(msg)}</p>`:""}` +
+  (lista.length ? lista.map(p=>`<div class="it${p.is_active?"":" off"}"><img src="${esc(img(p.image_url))}" alt="" onerror="this.style.visibility='hidden'"><div class="tx"><b>${esc(p.name)}<span class="st${p.is_active?"":" x"}">${p.is_active?"Ativo":"Inativo"}</span></b><small>${brl(p.price)}${p.old_price?` (antes ${brl(p.old_price)})`:""}</small></div>
+  <div class="ac"><button type="button" class="btn ln" data-tg="${esc(p.id)}">${p.is_active?"Desativar":"Ativar"}</button><button type="button" class="btn ln" data-ed="${esc(p.id)}">Editar</button><button type="button" class="btn pe" data-del="${esc(p.id)}">Excluir</button></div></div>`).join("") : `<p class="help">Nenhum produto. Clique em "Novo produto".</p>`);
+
+function form(){
+  const p = editId==="novo" ? null : lista.find(x=>x.id===editId);
+  if(editId!=="novo" && !p){ editId = null; return painel(); }
+  $("#pc").innerHTML = `<form class="fm" id="ff" autocomplete="off"><h2>${p?"Editar produto":"Novo produto"}</h2>
+  <label class="f">Nome<input id="fn" required maxlength="80"></label>
+  <label class="f">Descrição<textarea id="fd" maxlength="600"></textarea></label>
+  <div class="linha"><label class="f">Preço (R$)<input id="fp" inputmode="decimal" required></label><label class="f">Preço antigo (R$)<input id="fo" inputmode="decimal"><span class="help">Opcional. Aparece riscado.</span></label></div>
+  <label class="f">Link da foto (https)<input id="fi" inputmode="url" required><span class="help">Ex: https://images.unsplash.com/photo-...?auto=format&fit=crop&w=800</span></label>
+  <label class="f">Na loja<select id="fa"><option value="1">Ativo (visível)</option><option value="0">Inativo (oculto)</option></select></label>
+  <div class="err" id="er" role="alert"></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn">Salvar</button><button type="button" class="btn ln" id="canc">Cancelar</button></div></form>`;
+  if(p){ $("#fn").value = p.name; $("#fd").value = p.description||""; $("#fp").value = p.price; $("#fo").value = p.old_price??""; $("#fi").value = p.image_url||""; $("#fa").value = p.is_active?1:0; }
+  $("#ff").onsubmit = salvar;
+}
+async function salvar(e){
+  e.preventDefault(); const v = id=>$("#"+id).value.trim(), er = $("#er"), b = e.target.querySelector(".btn");
+  const num = s=>{ const n = parseFloat(String(s).replace(",",".")); return isFinite(n) ? Math.round(n*100)/100 : NaN; };
+  const price = num(v("fp")), old = v("fo")==="" ? null : num(v("fo")), foto = v("fi");
+  if(!v("fn")){ er.textContent = "Preencha o nome."; return; }
+  if(!(price>0)){ er.textContent = "Informe um preço maior que zero."; return; }
+  if(old!==null && !(old>price)){ er.textContent = "O preço antigo precisa ser maior que o preço atual (ou deixe em branco)."; return; }
+  if(!/^https:\/\//.test(foto)){ er.textContent = "A foto precisa ser um link que comece com https://"; return; }
+  const o = {name:v("fn"),description:v("fd"),price,old_price:old,image_url:foto,is_active:v("fa")==="1"};
+  b.disabled = true;
+  const {error} = editId==="novo" ? await sb.from("products").insert(o) : await sb.from("products").update(o).eq("id",editId);
+  if(error){ er.textContent = "Não foi possível salvar. Confira os dados e as permissões no Supabase."; b.disabled = false; return; }
+  editId = null; await painel();
+}
+
+/* ---------- Configurações da loja (tabela settings: key / value) ---------- */
+const CAMPOS = [["store_name","Nome da loja","text",""],["whatsapp","WhatsApp","tel","Só números, com DDD. Ex: 11999999999"],["pix_key","Chave Pix","text","CPF, e-mail, telefone ou chave aleatória"],["instagram","Instagram","text","Ex: @rosebeauty ou o link do perfil"]];
+async function telaCfg(msg){
+  const {data,error} = await sb.from("settings").select("id,key,value");
+  if(error){ $("#pc").innerHTML = `<p class="err">Não foi possível carregar as configurações.</p>`; return; }
+  const m = {}; (data||[]).forEach(r=>{ m[r.key] = r.value; });
+  $("#pc").innerHTML = `<form class="fm" id="fs" autocomplete="off"><h2>Configurações da loja</h2>
+  ${CAMPOS.map(([k,t,ty,h])=>`<label class="f">${t}<input data-k="${k}" type="${ty}" maxlength="120">${h?`<span class="help">${h}</span>`:""}</label>`).join("")}
+  <div class="err" id="er" role="alert"></div>${msg?`<div class="ok">${esc(msg)}</div>`:""}
+  <button class="btn" style="margin-top:14px;width:100%">Salvar configurações</button></form>`;
+  document.querySelectorAll("[data-k]").forEach(i=>{ i.value = m[i.dataset.k] ?? ""; });
+  $("#fs").onsubmit = async ev => {
+    ev.preventDefault(); const b = ev.target.querySelector(".btn"); b.disabled = true;
+    const {data:rows,error:e0} = await sb.from("settings").select("id,key");
+    if(e0){ $("#er").textContent = "Não foi possível salvar."; b.disabled = false; return; }
+    let falhou = false;
+    for(const i of document.querySelectorAll("[data-k]")){
+      const k = i.dataset.k, val = i.value.trim(), ex = (rows||[]).find(r=>r.key===k);
+      const {error:e1} = ex ? await sb.from("settings").update({value:val}).eq("id",ex.id) : await sb.from("settings").insert({key:k,value:val});
+      if(e1) falhou = true;
+    }
+    if(falhou){ $("#er").textContent = "Alguma configuração não foi salva. Confira as permissões no Supabase."; b.disabled = false; return; }
+    painel("Configurações salvas.");
+  };
+}
+
+app.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if(!t || !logado) return;
+  if(t.id==="sair") return sair();
+  if(t.dataset.a){ aba = t.dataset.a; editId = null; return painel(); }
+  if(t.id==="novo"){ editId = "novo"; return painel(); }
+  if(t.id==="canc"){ editId = null; return painel(); }
+  if(t.dataset.ed){ editId = t.dataset.ed; return painel(); }
+  const p = lista.find(x=>x.id===(t.dataset.tg||t.dataset.del)); if(!p) return;
+  if(t.dataset.tg){ const {error} = await sb.from("products").update({is_active:!p.is_active}).eq("id",p.id); return painel(error?"Não foi possível alterar.":""); }
+  if(t.dataset.del && confirm('Excluir "'+p.name+'"? Não dá para desfazer.')){ const {error} = await sb.from("products").delete().eq("id",p.id); painel(error?"Não foi possível excluir.":""); }
+});
+
+function aviso(t,m){ app.innerHTML = `<div class="lg"><div class="lgc"><h1>${t}</h1><p>${m}</p></div></div>`; }
+function iniciar(){
+  const url = String(SUPABASE_URL).trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,""), key = String(SUPABASE_KEY).trim();
+  if(url.startsWith("COLOQUE")||key.startsWith("COLOQUE")) return aviso("Configuração pendente","Cole a URL e a chave do Supabase no começo do arquivo (SUPABASE_URL e SUPABASE_KEY).");
+  if(!/^https:\/\/\S+$/.test(url)) return aviso("URL inválida","O SUPABASE_URL precisa começar com https:// e ser parecido com https://abcdefg.supabase.co");
+  if(typeof supabase==="undefined"||!supabase.createClient) return aviso("Sem conexão com o Supabase","Não foi possível carregar a biblioteca do Supabase. Verifique a internet, desative bloqueadores e recarregue a página.");
+  try{ sb = supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}}); }
+  catch(e){ return aviso("Erro na configuração","Confira o SUPABASE_URL e o SUPABASE_KEY. Detalhe: "+esc(e.message)); }
+  telaLogin();
+}
+iniciar();
+</script>
+</body>
+</html>
