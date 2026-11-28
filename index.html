@@ -1,56 +1,227 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gabi Store - Loja</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rose Beauty | Maquiagem e skincare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#fff5f8;color:#333}
-header{background:#ff2e88;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
-header h1{margin:0;font-size:24px} header p{margin:4px 0 0;font-size:13px}
-.search{padding:12px;text-align:center} .search input{width:90%;max-width:400px;padding:10px;border-radius:20px;border:1px solid #ffb3d1;outline:none}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:900px;margin:auto}
-.card{background:#fff;border:1px solid #ffe0ec;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.card img{width:100%;height:180px;object-fit:cover;background:#ffeef5}
-.card-body{padding:10px} .card-body h3{margin:0 0 4px;font-size:15px} .price{color:#ff2e88;font-weight:bold;font-size:17px;margin:6px 0}
-.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
-.admin-link{display:block;text-align:center;margin:20px;color:#999;font-size:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+:root{--rosa:#e0457b;--rosa2:#fde9f0;--ink:#161616;--muted:#76696f;--line:#f0dfe6;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.top{background:#000;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 20px;text-align:center}
+.logo{font-family:var(--serif);font-style:italic;font-weight:700;font-size:2.1rem;letter-spacing:.5px}
+.logo b{color:var(--rosa)}
+.sub{color:#cfc3c8;font-size:.85rem;margin:2px 0 14px}
+.busca{display:block;max-width:560px;margin:0 auto;position:relative}
+.busca input{width:100%;border:0;border-radius:999px;padding:13px 18px 13px 44px;font-size:1rem;background:#fff;color:var(--ink)}
+.busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.barra{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;max-width:1280px;margin:0 auto}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:500}
+.chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:14px 12px 30px}
+.cont{color:var(--muted);font-size:.85rem;margin:0 2px 12px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(224,69,123,.18)}
+.ph{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#fde9f0,#f7c3d5);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg::after{content:"💄";position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem}
+.tag{position:absolute;left:8px;top:8px;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;color:var(--rosa)}
+.off{position:absolute;right:8px;top:8px;background:var(--rosa);color:#fff;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:8px}
+.ci{padding:10px 11px 13px}
+.ci h3{font-size:.9rem;font-weight:500;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:6px}
+.pr strong{font-size:1.1rem}
+.pr s{color:var(--muted);font-size:.8rem}
+.vazio{text-align:center;padding:60px 16px;color:var(--muted)}
+.vazio button{margin-top:14px;border:0;background:var(--rosa);color:#fff;border-radius:999px;padding:11px 22px;font-weight:700}
+footer{text-align:center;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 36px);font-size:.9rem}
+footer a{color:var(--rosa);font-weight:700;text-decoration:none}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:#fff;width:100%;max-height:94vh;max-height:94dvh;overflow-y:auto;border-radius:22px 22px 0 0;animation:sobe .25s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.1rem}
+.mimg{position:relative;aspect-ratio:1/1;max-height:46vh;width:100%;background:linear-gradient(160deg,#fde9f0,#f7c3d5);overflow:hidden}
+.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.minfo{padding:16px 18px 8px}
+.minfo h2{font-family:var(--serif);font-size:1.9rem;line-height:1.1;margin-bottom:8px}
+.preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 10px}
+.preco strong{font-size:1.7rem;color:var(--rosa)}
+.preco s{color:var(--muted)}
+.eco{background:var(--rosa2);color:var(--rosa);font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:8px}
+.desc{color:#4b4147;font-size:.95rem;white-space:pre-line}
+.mfoot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(env(safe-area-inset-bottom,0px) + 12px);margin-top:14px}
+.zap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:1.08rem;padding:16px;border-radius:14px;transition:background .15s}
+.zap:hover{background:var(--rosa)}
+@media(min-width:700px){
+  .grade{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+  main{padding:20px 20px 30px}
+  .modal{align-items:center;padding:24px}
+  .sheet{max-width:900px;border-radius:22px}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr}
+  .mimg{aspect-ratio:auto;max-height:none;height:100%;min-height:380px}
+  .minfo{padding:28px 26px 8px}
+}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>✨ GABI STORE ✨</h1><p>Moda, beleza e muito amor 💖</p></header>
-<div class="search"><input id="busca" placeholder="🔍 Buscar produto..." oninput="filtrar()"></div>
-<div id="lista" class="grid"><p style="text-align:center;width:100%">Carregando produtos...</p></div>
-<a class="admin-link" href="admin.html">Área da vendedora</a>
+
+<header class="top">
+  <div class="logo" id="logo">Rose <b>Beauty</b></div>
+  <p class="sub">Maquiagem e skincare</p>
+  <label class="busca">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="busca" type="search" placeholder="Buscar batom, sérum, base..." autocomplete="off" aria-label="Buscar produtos">
+  </label>
+</header>
+
+<div class="barra"><nav class="row" id="filtros" aria-label="Filtros rápidos"></nav></div>
+
+<main>
+  <p class="cont" id="cont" aria-live="polite"></p>
+  <section class="grade" id="grade"></section>
+</main>
+<footer id="rod"></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="sheet">
+    <button class="x" id="fechar" aria-label="Fechar">✕</button>
+    <div id="mCorpo"></div>
+  </div>
+</div>
+
 <script>
-const SUPABASE_URL = "https://lsorpsvcazcirrqvpamh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_pqiFOFEUKkg3ILxbSrvV9w_a8mLPeha";
-let todos=[];
+/* Mostra qualquer erro na tela (em vez de tela branca) */
+(function(){function m(t){var b=document.getElementById("errbox");if(!b){b=document.createElement("div");b.id="errbox";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b3261e;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:12px 16px;word-break:break-word";document.body.appendChild(b)}b.textContent="Erro: "+t}
+window.addEventListener("error",function(e){m(e.message||"erro desconhecido")});
+window.addEventListener("unhandledrejection",function(e){m(String(e.reason&&e.reason.message||e.reason||"erro"))})})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>
+/* ============ CONFIGURAÇÃO ============
+   Cole aqui a URL do projeto e a chave "anon" (pública) do Supabase:
+   Supabase > Project Settings > API. NUNCA use a chave service_role aqui. */
+const SUPABASE_URL = "COLOQUE_SUA_URL_AQUI";
+const SUPABASE_KEY = "COLOQUE_SUA_CHAVE_AQUI";
+/* ====================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const url = u => /^https:\/\//.test(u||"") ? u : "";
+const novo = p => Date.now() - new Date(p.created_at) < 30*864e5;
+const off = p => p.old_price && p.old_price > p.price ? Math.round((1-p.price/p.old_price)*100) : 0;
+const semFoto = i => { i.parentNode.classList.add("noimg"); i.remove(); };
+const FIL = [["todos","Todos"],["ofertas","Ofertas"],["novidades","Novidades"]];
+const ZAP = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>`;
+
+let P = [], CFG = {}, filtro = "todos", busca = "", ST = "carregando", DET = "", ultimo = null;
+
 async function carregar(){
-  const r=await fetch(SUPABASE_URL+"/rest/v1/produtos?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-  todos=await r.json();
-  mostrar(todos);
+  const U = String(SUPABASE_URL).trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,""), K = String(SUPABASE_KEY).trim();
+  if(U.startsWith("COLOQUE")||K.startsWith("COLOQUE")){ ST = "config"; return render(); }
+  try{
+    const sb = supabase.createClient(U, K);
+    const [p,s] = await Promise.all([
+      sb.from("products").select("id,name,description,price,old_price,image_url,created_at").eq("is_active",true).order("created_at",{ascending:false}),
+      sb.from("settings").select("key,value").in("key",["store_name","whatsapp","instagram"])
+    ]);
+    if(p.error){ DET = p.error.message; throw 0; }
+    P = p.data.map(x=>({...x,price:Number(x.price),old_price:x.old_price==null?null:Number(x.old_price)}));
+    (s.data||[]).forEach(r=>{ CFG[r.key] = r.value; });
+    ST = "ok"; cabecalho();
+  }catch(e){ if(e&&e.message) DET = e.message; ST = "erro"; }
+  render();
 }
-function mostrar(lista){
-  const el=document.getElementById('lista');
-  if(!lista.length){el.innerHTML="<p>Nenhum produto ainda. Volta já já! 💖</p>";return;}
-  el.innerHTML=lista.map(p=>`
-  <div class="card">
-    <img src="${p.imagem||'https://via.placeholder.com/400x400?text=Gabi+Store'}">
-    <div class="card-body">
-      <h3>${p.nome}</h3>
-      <div>${p.descricao||''}</div>
-      <div class="price">R$ ${Number(p.preco).toFixed(2).replace('.',',')}</div>
-      <a class="btn" target="_blank" href="https://wa.me/5583999999999?text=${encodeURIComponent('Oi Gabi! Quero o produto: '+p.nome)}">🟢 Pedir no WhatsApp</a>
-    </div>
-  </div>`).join('');
+
+function ig(){
+  let v = String(CFG.instagram||"").trim(); if(!v) return "";
+  if(!/^https:\/\//.test(v)) v = "https://instagram.com/" + v.replace(/^@/,"").replace(/[^\w.]/g,"");
+  return v;
 }
-function filtrar(){
-  const t=document.getElementById('busca').value.toLowerCase();
-  mostrar(todos.filter(p=>p.nome.toLowerCase().includes(t)));
+function cabecalho(){
+  const nome = (CFG.store_name||"Rose Beauty").trim(), w = nome.split(/\s+/), u = w.pop();
+  $("#logo").innerHTML = (w.length ? esc(w.join(" "))+" " : "") + `<b>${esc(u)}</b>`;
+  document.title = nome + " | Maquiagem e skincare";
+  const i = ig();
+  $("#rod").innerHTML = i ? `<a href="${esc(i)}" target="_blank" rel="noopener">Siga no Instagram</a>` : "";
 }
+
+function lista(){
+  let l = P.filter(p=>norm(p.name+" "+(p.description||"")).includes(norm(busca.trim())));
+  if(filtro==="ofertas") l = l.filter(p=>off(p));
+  if(filtro==="novidades") l = l.filter(p=>novo(p));
+  return l;
+}
+function card(p){
+  const u = url(p.image_url), d = off(p);
+  return `<article class="card" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${brl(p.price)}">
+    <div class="ph${u?"":" noimg"}">${u?`<img loading="lazy" src="${esc(u)}" alt="${esc(p.name)}" onerror="semFoto(this)">`:""}${novo(p)?`<span class="tag">Novidade</span>`:""}${d?`<span class="off">-${d}%</span>`:""}</div>
+    <div class="ci"><h3>${esc(p.name)}</h3><div class="pr"><strong>${brl(p.price)}</strong>${d?`<s>${brl(p.old_price)}</s>`:""}</div></div>
+  </article>`;
+}
+function render(){
+  $("#filtros").innerHTML = FIL.map(([k,t])=>`<button class="chip${k===filtro?" on":""}" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join("");
+  if(ST!=="ok"){
+    $("#cont").textContent = "";
+    $("#grade").innerHTML = `<div class="vazio" style="grid-column:1/-1"><p>${ST==="carregando"?"Carregando produtos...":ST==="config"?"Falta colocar a URL e a chave do Supabase no começo do arquivo.":`Não foi possível carregar os produtos.<br>Tente novamente em instantes.${DET?`<br><small>Detalhe: ${esc(DET)}</small>`:""}`}</p></div>`;
+    return;
+  }
+  const l = lista();
+  $("#cont").textContent = l.length + (l.length===1?" produto":" produtos");
+  $("#grade").innerHTML = l.length ? l.map(card).join("") :
+    `<div class="vazio" style="grid-column:1/-1"><p>Nenhum produto encontrado.<br>Tente outra busca ou veja todos os produtos.</p><button id="limpar">Ver todos</button></div>`;
+}
+
+$("#filtros").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if(b){ filtro = b.dataset.f; render(); }});
+$("#busca").addEventListener("input", e => { busca = e.target.value; render(); });
+$("#grade").addEventListener("click", e => {
+  if(e.target.id==="limpar"){ filtro = "todos"; busca = ""; $("#busca").value = ""; render(); return; }
+  const c = e.target.closest(".card"); if(c) abrir(c.dataset.id);
+});
+$("#grade").addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("card")){ e.preventDefault(); abrir(e.target.dataset.id); }});
+
+function zapNum(){
+  let n = String(CFG.whatsapp||"").replace(/\D/g,"");
+  if(n.length<10) return "";
+  if(n.length<=11) n = "55"+n;
+  return n;
+}
+function abrir(id){
+  const p = P.find(x=>x.id===id); if(!p) return;
+  ultimo = document.activeElement;
+  const u = url(p.image_url), d = off(p);
+  $("#mCorpo").innerHTML = `<div class="mgrid">
+    <div class="mimg${u?"":" noimg"}">${u?`<img src="${esc(u)}" alt="${esc(p.name)}" onerror="semFoto(this)">`:""}</div>
+    <div class="minfo"><h2 id="mTitulo">${esc(p.name)}</h2>
+      <div class="preco"><strong>${brl(p.price)}</strong>${d?`<s>${brl(p.old_price)}</s><span class="eco">-${d}%</span>`:""}</div>
+      <p class="desc">${esc(p.description||"")}</p></div></div>
+    <div class="mfoot"><a class="zap" id="mZap" target="_blank" rel="noopener">${ZAP}Comprar no WhatsApp</a></div>`;
+  const a = $("#mZap"), num = zapNum();
+  if(num){
+    const msg = `Olá! Quero comprar na ${CFG.store_name||"Rose Beauty"}:\n\n*Produto:* ${p.name}\n*Preço:* ${brl(p.price)}`;
+    a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  } else { a.removeAttribute("href"); a.style.opacity = ".5"; a.lastChild.textContent = "WhatsApp indisponível"; }
+  $("#modal").hidden = false; document.body.style.overflow = "hidden"; $("#fechar").focus();
+}
+function fechar(){ $("#modal").hidden = true; document.body.style.overflow = ""; if(ultimo) ultimo.focus(); }
+$("#fechar").addEventListener("click", fechar);
+$("#modal").addEventListener("click", e => { if(e.target.id==="modal") fechar(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("#modal").hidden) fechar(); });
+
+render();
 carregar();
 </script>
 </body>
-  </html>
+</html>
