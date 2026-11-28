@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi Store - Loja</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#fff5f8;color:#333}
+header{background:#ff2e88;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:24px} header p{margin:4px 0 0;font-size:13px}
+.search{padding:12px;text-align:center} .search input{width:90%;max-width:400px;padding:10px;border-radius:20px;border:1px solid #ffb3d1;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:900px;margin:auto}
+.card{background:#fff;border:1px solid #ffe0ec;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card img{width:100%;height:180px;object-fit:cover;background:#ffeef5}
+.card-body{padding:10px} .card-body h3{margin:0 0 4px;font-size:15px} .price{color:#ff2e88;font-weight:bold;font-size:17px;margin:6px 0}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+.admin-link{display:block;text-align:center;margin:20px;color:#999;font-size:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>✨ GABI STORE ✨</h1><p>Moda, beleza e muito amor 💖</p></header>
+<div class="search"><input id="busca" placeholder="🔍 Buscar produto..." oninput="filtrar()"></div>
+<div id="lista" class="grid"><p style="text-align:center;width:100%">Carregando produtos...</p></div>
+<a class="admin-link" href="admin.html">Área da vendedora</a>
+<script>
+const SUPABASE_URL = "https://lsorpsvcazcirrqvpamh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pqiFOFEUKkg3ILxbSrvV9w_a8mLPeha";
+let todos=[];
+async function carregar(){
+  const r=await fetch(SUPABASE_URL+"/rest/v1/produtos?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+  todos=await r.json();
+  mostrar(todos);
+}
+function mostrar(lista){
+  const el=document.getElementById('lista');
+  if(!lista.length){el.innerHTML="<p>Nenhum produto ainda. Volta já já! 💖</p>";return;}
+  el.innerHTML=lista.map(p=>`
+  <div class="card">
+    <img src="${p.imagem||'https://via.placeholder.com/400x400?text=Gabi+Store'}">
+    <div class="card-body">
+      <h3>${p.nome}</h3>
+      <div>${p.descricao||''}</div>
+      <div class="price">R$ ${Number(p.preco).toFixed(2).replace('.',',')}</div>
+      <a class="btn" target="_blank" href="https://wa.me/5583999999999?text=${encodeURIComponent('Oi Gabi! Quero o produto: '+p.nome)}">🟢 Pedir no WhatsApp</a>
+    </div>
+  </div>`).join('');
+}
+function filtrar(){
+  const t=document.getElementById('busca').value.toLowerCase();
+  mostrar(todos.filter(p=>p.nome.toLowerCase().includes(t)));
+}
+carregar();
+</script>
+</body>
+  </html>
